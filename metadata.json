@@ -1,0 +1,6 @@
+{
+  "name": "Luxx Fragrances",
+  "description": "Premium inspired fragrances. A minimalist ecommerce experience with customizable sizes, cart pair discounts, and an editable review system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

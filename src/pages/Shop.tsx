@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { products, ProductSize, GenderCategory, OccasionCategory, MoodCategory } from '../data';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { ShoppingBag, Search, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { PerfumeBottle } from '../components/PerfumeBottle';
 
 export default function Shop() {
   const { addToCart, setIsCartOpen, totalItems } = useCart();
@@ -41,13 +43,15 @@ export default function Shop() {
     setSelectedSizes(prev => ({ ...prev, [productId]: size }));
   };
 
+  const navigate = useNavigate();
+
   const handleAddToCart = (product: any) => {
-    let size: ProductSize;
-    if (product.type === 'discovery_set') {
-      size = '8ml';
-    } else {
-      size = selectedSizes[product.id] || '50ml';
+    if (product.id === 'discovery-5') {
+      navigate('/custom-set');
+      return;
     }
+
+    const size = product.type === 'discovery_set' ? '8ml' : (selectedSizes[product.id] || '50ml');
 
     addToCart({
       productId: product.id,
@@ -189,17 +193,27 @@ export default function Shop() {
                       <span className="font-mono text-[12px] uppercase tracking-[0.1em] bg-border px-2 py-1 rounded-sm min-w-[60px] text-center">₹{currentPrice}</span>
                     )}
                   </div>
-                  <div className="aspect-square bg-[#18181b] p-8 flex items-center justify-center relative overflow-hidden group">
-                    <motion.img 
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      src={product.image} 
-                      alt={product.name} 
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=800';
-                      }}
-                      className="w-full h-full object-contain grayscale-0 lg:grayscale lg:group-hover:grayscale-0 transition-all duration-300"
-                    />
+                  <div className="aspect-square bg-[#18181b] flex items-center justify-center relative overflow-hidden group">
+                    {isPerfume ? (
+                      <div className="absolute inset-0">
+                        <PerfumeBottle name={product.name} notes={product.notes} index={index} image={product.image} />
+                      </div>
+                    ) : (
+                      <motion.div 
+                        className="relative w-full h-full flex items-center justify-center p-8"
+                      >
+                        <motion.img 
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          src={product.image} 
+                          alt={product.name} 
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=800';
+                          }}
+                          className="w-full h-full object-contain grayscale-0 lg:grayscale lg:group-hover:grayscale-0 transition-all duration-300"
+                        />
+                      </motion.div>
+                    )}
                   </div>
                   
                   <h3 className="font-sans text-[16px] font-semibold">{product.name}</h3>
@@ -227,7 +241,7 @@ export default function Shop() {
                     onClick={() => handleAddToCart(product)}
                     className="w-full bg-accent text-black font-mono font-bold text-[12px] uppercase tracking-[0.1em] py-3 mt-auto hover:brightness-110 transition-all"
                   >
-                    Add to Cart
+                    {product.id === 'discovery-5' ? 'Select Perfumes' : 'Add to Cart'}
                   </button>
                 </motion.div>
               );

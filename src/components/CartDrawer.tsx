@@ -41,7 +41,7 @@ export default function CartDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/40 backdrop-blur-md"
             onClick={() => setIsCartOpen(false)}
           />
 
@@ -51,7 +51,7 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="absolute inset-y-0 right-0 max-w-md w-full bg-surface shadow-2xl flex flex-col"
+            className="absolute inset-y-0 right-0 max-w-md w-full bg-bg border-l border-border shadow-2xl flex flex-col"
           >
             
             {/* Header */}

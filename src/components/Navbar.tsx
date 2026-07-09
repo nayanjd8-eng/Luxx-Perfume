@@ -31,7 +31,9 @@ export default function Navbar() {
         <Link to="/custom-set" className={`font-mono text-[12px] font-medium uppercase tracking-[0.1em] transition-all ${location.pathname.startsWith('/custom-set') ? 'text-bg bg-accent px-3 py-1.5' : 'text-ink hover:text-accent'}`}>Create Your Set</Link>
         <Link to="/about" className={`font-mono text-[12px] font-medium uppercase tracking-[0.1em] transition-all ${location.pathname.startsWith('/about') ? 'text-bg bg-accent px-3 py-1.5' : 'text-ink hover:text-accent'}`}>Story</Link>
         <Link to="/contact" className={`font-mono text-[12px] font-medium uppercase tracking-[0.1em] transition-all ${location.pathname.startsWith('/contact') ? 'text-bg bg-accent px-3 py-1.5' : 'text-ink hover:text-accent'}`}>Support</Link>
-        <Link to="/admin" className={`font-mono text-[12px] font-medium uppercase tracking-[0.1em] transition-all ${location.pathname.startsWith('/admin') ? 'text-bg bg-accent px-3 py-1.5' : 'text-ink hover:text-accent'}`}>Admin</Link>
+        {user?.isAdmin && (
+          <Link to="/admin" className={`font-mono text-[12px] font-medium uppercase tracking-[0.1em] transition-all ${location.pathname.startsWith('/admin') ? 'text-bg bg-accent px-3 py-1.5' : 'text-ink hover:text-accent'}`}>Admin</Link>
+        )}
       </nav>
 
       {/* Utilities */}
@@ -75,7 +77,9 @@ export default function Navbar() {
             <Link to="/custom-set" className={`transition-all ${location.pathname.startsWith('/custom-set') ? 'text-bg bg-accent px-4 py-2 w-fit' : 'text-ink hover:text-accent'}`}>Create Your Set</Link>
             <Link to="/about" className={`transition-all ${location.pathname.startsWith('/about') ? 'text-bg bg-accent px-4 py-2 w-fit' : 'text-ink hover:text-accent'}`}>Story</Link>
             <Link to="/contact" className={`transition-all ${location.pathname.startsWith('/contact') ? 'text-bg bg-accent px-4 py-2 w-fit' : 'text-ink hover:text-accent'}`}>Support</Link>
-            <Link to="/admin" className={`transition-all ${location.pathname.startsWith('/admin') ? 'text-bg bg-accent px-4 py-2 w-fit' : 'text-ink hover:text-accent'}`}>Admin Panel</Link>
+            {user?.isAdmin && (
+              <Link to="/admin" className={`transition-all ${location.pathname.startsWith('/admin') ? 'text-bg bg-accent px-4 py-2 w-fit' : 'text-ink hover:text-accent'}`}>Admin Panel</Link>
+            )}
             <div className="h-px bg-border w-full my-2"></div>
             <Link to="/wishlist" className="flex items-center gap-2 text-ink hover:text-accent transition-colors">
               <Heart size={16} /> Wishlist ({wishlistCount})

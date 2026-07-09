@@ -2,11 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Package, Users, ShoppingBag, LayoutDashboard, Settings, Edit3, Trash2 } from 'lucide-react';
 import { products } from '../data';
+import { useAuth } from '../context/AuthContext';
+import { Navigate } from 'react-router-dom';
 
 export default function Admin() {
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [orders, setOrders] = useState<any[]>([]);
   const [isLoadingOrders, setIsLoadingOrders] = useState(false);
+
+  if (!user?.isAdmin) {
+    return <Navigate to="/" replace />;
+  }
 
   useEffect(() => {
     if (activeTab === 'dashboard' || activeTab === 'orders') {
